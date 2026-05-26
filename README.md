@@ -11,21 +11,23 @@ chmod +x setup.sh
 ./setup.sh
 ```
 
+**Requires:** Node.js >= 18, git, python3
+
 The setup script will:
-1. Install Claude Code CLI (if not already installed)
+1. Install Claude Code CLI (via npm)
 2. Set up a starter `CLAUDE.md` with the Karpathy principles
-3. Walk you through installing the 5 recommended plugins
-4. Show terminal configuration tips
+3. Install 4 recommended plugins automatically (no manual steps)
+4. The only manual step: run `claude` and authenticate via browser
 
 ---
 
 ## Part 1: Install Claude Code
 
 ```bash
-curl -fsSL https://claude.ai/install.sh | bash
+npm install -g @anthropic-ai/claude-code
 ```
 
-Close and reopen your terminal, then verify:
+Verify:
 
 ```bash
 claude --version
@@ -118,29 +120,25 @@ These work out of the box:
 > look at my uncommitted changes and create a commit with a good message
 ```
 
-### The Starter Pack (5 plugins)
+### The Starter Pack (4 plugins)
 
-Install inside a Claude session. Use `/plugin marketplace` to browse and verify current names — the marketplace evolves fast.
+The setup script installs these automatically. If you skipped the script, install manually inside a Claude session:
 
 ```
 /plugin install superpowers
-/plugin install frontend-design@claude-plugins-official
-/plugin install webapp-testing@claude-plugins-official
 /plugin install claude-code-setup@claude-plugins-official
+/plugin install frontend-design@claude-plugins-official
+/plugin install pr-review-toolkit@claude-plugins-official
 ```
 
-For document generation (xlsx, pptx, docx, pdf), search the marketplace:
-```
-/plugin marketplace
-```
-Look for individual document skills (`xlsx`, `pptx`, `docx`, `pdf`) — they may be separate packages rather than a single bundle.
+Browse more anytime: `/plugin marketplace`
 
 | Plugin | What it does |
 |--------|-------------|
-| **superpowers** | TDD-enforced agentic workflow (208K stars) |
-| **frontend-design** | Forces design direction before CSS |
-| **webapp-testing** | Headless browser verification |
+| **superpowers** | TDD-enforced agentic workflow (obra/superpowers) |
 | **claude-code-setup** | Scans your project, recommends skills/hooks |
+| **frontend-design** | Forces design direction before CSS |
+| **pr-review-toolkit** | Code review, test coverage, silent failure detection |
 
 ### The 8-Skill Rule
 
@@ -230,7 +228,7 @@ mkdir ~/my-real-project && cd ~/my-real-project && git init && claude
 ## Cheat Sheet
 
 ```
-Install:         curl -fsSL https://claude.ai/install.sh | bash
+Install:         npm install -g @anthropic-ai/claude-code
 Start:           cd your-project && claude
 Init project:    /init
 Plan mode:       Shift+Tab
