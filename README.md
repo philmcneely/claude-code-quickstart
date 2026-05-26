@@ -120,20 +120,24 @@ These work out of the box:
 
 ### The Starter Pack (5 plugins)
 
-Install inside a Claude session:
+Install inside a Claude session. Use `/plugin marketplace` to browse and verify current names — the marketplace evolves fast.
 
 ```
-/plugin install document-skills@anthropic-agent-skills
 /plugin install superpowers
-/plugin install frontend-design@anthropics/claude-code
-/plugin install webapp-testing@anthropic-agent-skills
+/plugin install frontend-design@claude-plugins-official
+/plugin install webapp-testing@claude-plugins-official
 /plugin install claude-code-setup@claude-plugins-official
 ```
 
+For document generation (xlsx, pptx, docx, pdf), search the marketplace:
+```
+/plugin marketplace
+```
+Look for individual document skills (`xlsx`, `pptx`, `docx`, `pdf`) — they may be separate packages rather than a single bundle.
+
 | Plugin | What it does |
 |--------|-------------|
-| **document-skills** | Generate real .xlsx, .pptx, .docx, .pdf files |
-| **superpowers** | TDD-enforced agentic workflow (94K stars) |
+| **superpowers** | TDD-enforced agentic workflow (208K stars) |
 | **frontend-design** | Forces design direction before CSS |
 | **webapp-testing** | Headless browser verification |
 | **claude-code-setup** | Scans your project, recommends skills/hooks |
@@ -253,5 +257,5 @@ Agentic way: You describe what you want. Claude writes it, runs it, debugs it, a
 | [obra/superpowers](https://github.com/obra/superpowers) | TDD-enforced agentic workflow (94K stars) |
 | [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | Curated directory of skills, hooks, and frameworks |
 | [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) | Official GitHub Actions — Claude reviews your PRs |
-| [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) | Most comprehensive production harness |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | Most comprehensive production harness |
 | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) | 100+ specialized subagent definitions |

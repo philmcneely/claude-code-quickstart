@@ -61,20 +61,18 @@ fi
 # --- Step 4: Install recommended plugins ---
 header "Step 4: Recommended Plugins"
 
-echo "The following 5 plugins are the recommended starter pack:"
+echo "The following 4 plugins are the recommended starter pack:"
 echo ""
-echo "  1. document-skills    — Generate real .xlsx/.pptx/.docx/.pdf files"
-echo "  2. superpowers         — TDD-enforced agentic workflow (94K stars)"
-echo "  3. frontend-design     — Design direction before CSS"
-echo "  4. webapp-testing      — Headless browser verification"
-echo "  5. claude-code-setup   — Project-aware skill recommender"
+echo "  1. superpowers         — TDD-enforced agentic workflow (94K stars)"
+echo "  2. frontend-design     — Design direction before CSS"
+echo "  3. webapp-testing      — Headless browser verification"
+echo "  4. claude-code-setup   — Project-aware skill recommender"
 echo ""
 
 PLUGIN_CMDS=(
-    "/plugin install document-skills@anthropic-agent-skills"
     "/plugin install superpowers"
-    "/plugin install frontend-design@anthropics/claude-code"
-    "/plugin install webapp-testing@anthropic-agent-skills"
+    "/plugin install frontend-design@claude-plugins-official"
+    "/plugin install webapp-testing@claude-plugins-official"
     "/plugin install claude-code-setup@claude-plugins-official"
 )
 
